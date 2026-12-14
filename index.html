@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn tập Vật lý theo đề cương</title>
+<meta name="claude:search" content="Trang ôn tập Vật lý đại cương bằng tiếng Việt: câu lý thuyết và bài tập theo từng chương cơ, nhiệt, điện, từ. Người học tự làm, mở gợi ý và đáp án, đánh dấu câu đã thuộc, bốc đề thử ngẫu nhiên.">
+<style>
+:root{--bg:#eef2f8;--card:#fff;--ink:#172033;--mute:#5a667d;--line:#cbd4e4;--pri:#2746c7;--on:#fff;--ok:#17794a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141f;--card:#1a2030;--ink:#e7ebf5;--mute:#9aa6bf;--line:#313a50;--pri:#8fa4ff;--on:#10141f;--ok:#63d39b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10141f;--card:#1a2030;--ink:#e7ebf5;--mute:#9aa6bf;--line:#313a50;--pri:#8fa4ff;--on:#10141f;--ok:#63d39b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.2rem 1rem 3rem}h1{margin:0 0 .6rem;font-size:1.7rem;line-height:1.25}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+button{font:inherit;font-size:.92rem;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2rem;padding:.3rem .85rem}
+button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--on)}
+article{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1rem;margin:.8rem 0}
+article{overflow-x:auto}article.done{border-left:.35rem solid var(--ok)}article p{margin:0 0 .6rem}
+details{margin:.4rem 0}summary{cursor:pointer;color:var(--pri);font-weight:600}
+details div{white-space:pre-line;padding:.4rem 0}small,#stat{color:var(--mute)}
+</style></head><body><main>
+<h1>Ôn tập Vật lý (BS0.201.3)</h1>
+<nav id="ch"></nav><nav id="type"></nav>
+<p id="stat"></p><div id="list"></div>
+</main>
+<script>window.MathJax={startup:{typeset:false},svg:{fontCache:"none"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+const CH=["Cơ học","Nhiệt học","Điện học","Từ học","Quang học","Vật lý kỹ thuật"];
+// [chương, câu hỏi, đáp án]
+const LT=[
+[0,"Chất điểm, hệ quy chiếu. Hệ quy chiếu quán tính và không quán tính?","Chất điểm: vật có kích thước rất nhỏ so với khoảng cách đang xét.\nHệ quy chiếu: vật mốc + hệ tọa độ + đồng hồ.\nQuán tính: đứng yên hoặc thẳng đều, định luật I Newton nghiệm đúng (mặt đất, gần đúng).\nKhông quán tính: chuyển động có gia tốc so với hệ quán tính (xe đang phanh, đu quay)."],
+[0,"Vận tốc trung bình, vận tốc tức thời, véc tơ vận tốc?","v_tb = Δs/Δt: độ nhanh chậm trung bình trong Δt.\nv = ds/dt: độ nhanh chậm tại một thời điểm.\nv⃗ = dr⃗/dt: tiếp tuyến quỹ đạo, chiều chuyển động, độ lớn v.\ns: quãng đường; r⃗: véc tơ vị trí; t: thời gian."],
+[0,"Gia tốc tiếp tuyến, pháp tuyến, toàn phần?","aₜ = dv/dt: phương tiếp tuyến; cùng chiều v⃗ nếu nhanh dần, ngược nếu chậm dần. Đặc trưng sự đổi độ lớn vận tốc.\naₙ = v²/R: vuông góc tiếp tuyến, hướng vào tâm cong. Đặc trưng sự đổi phương vận tốc.\na⃗ = a⃗ₜ + a⃗ₙ, a = √(aₜ² + aₙ²): đặc trưng sự biến đổi vận tốc."],
+[0,"Véc tơ vận tốc góc, gia tốc góc; liên hệ với v và aₜ?","ω⃗: nằm trên trục quay, chiều theo quy tắc nắm tay phải, ω = dθ/dt.\nβ⃗ = dω⃗/dt: trên trục quay, cùng chiều ω⃗ khi nhanh dần, ngược khi chậm dần.\nv = ωR; aₜ = βR; aₙ = ω²R."],
+[0,"Định lý về động lượng và xung lượng?","p⃗ = mv⃗; dp⃗/dt = F⃗\nΔp⃗ = p⃗₂ − p⃗₁ = ∫F⃗dt (xung lượng của lực từ t₁ đến t₂).\nĐộng lượng đặc trưng cho chuyển động về mặt động lực học, khả năng truyền chuyển động. Xung lượng đặc trưng tác dụng của lực theo thời gian."],
+[0,"Động năng và định lý động năng?","W_đ = mv²/2.\nĐộ biến thiên động năng bằng công của ngoại lực tác dụng lên chất điểm:\nmv₂²/2 − mv₁²/2 = A."],
+[1,"Phương trình cơ bản của thuyết động học phân tử?","p = (2/3) n₀ W̄\np: áp suất; n₀: mật độ phân tử; W̄ = m₀v̄²/2: động năng tịnh tiến trung bình (v̄² là trung bình bình phương vận tốc)."],
+[1,"Các hệ quả của thuyết động học phân tử?","W̄ = (3/2)kT\np = n₀kT\nv_c = √(3kT/m₀) = √(3RT/μ)\npV = (m/μ)RT\nk: hằng số Boltzmann; T: nhiệt độ tuyệt đối; μ: khối lượng mol; R: hằng số khí."],
+[1,"Số bậc tự do, định luật phân bố đều năng lượng, nội năng khí lý tưởng?","Số bậc tự do i: số tọa độ độc lập xác định vị trí phân tử. Đơn nguyên tử 3, hai nguyên tử 5, từ ba nguyên tử (không thẳng hàng) 6.\nĐịnh luật: ở cân bằng nhiệt, mỗi bậc tự do có năng lượng trung bình kT/2.\nU = (m/μ)(i/2)RT."],
+[1,"Nguyên lý I nhiệt động học?","Độ biến thiên nội năng bằng tổng công và nhiệt hệ nhận được:\nΔU = A + Q\n(quy ước A, Q > 0 khi hệ nhận)."],
+[1,"Ý nghĩa và hệ quả của nguyên lý I?","Là định luật bảo toàn và chuyển hóa năng lượng trong các quá trình nhiệt; không có động cơ vĩnh cửu loại 1.\nHệ cô lập: ΔU = 0; hai vật cô lập trao đổi nhiệt thì Q₁ = −Q₂.\nChu trình: ΔU = 0 nên A = −Q."],
+[1,"Công hệ nhận trong quá trình cân bằng bất kỳ, đẳng áp, đẳng nhiệt?","Bất kỳ: A = −∫p dV (từ V₁ đến V₂)\nĐẳng áp: A = −p(V₂ − V₁)\nĐẳng nhiệt: A = −(m/μ)RT ln(V₂/V₁)\np: áp suất; V: thể tích; T: nhiệt độ tuyệt đối."],
+[1,"Hạn chế của nguyên lý I. Ba cách phát biểu nguyên lý II?","Hạn chế: không cho biết chiều diễn biến tự nhiên, không phân biệt chất lượng của công và nhiệt.\n1. Clausius: nhiệt không tự truyền từ vật lạnh sang vật nóng hơn.\n2. Thomson: không có máy tuần hoàn chỉ lấy nhiệt từ một nguồn để biến hoàn toàn thành công.\n3. Không thể chế tạo động cơ vĩnh cửu loại 2."],
+[2,"Véc tơ cường độ điện trường và điện thế?","E⃗ = F⃗/q₀: lực lên một đơn vị điện tích dương, đặc trưng về tác dụng lực. Đơn vị V/m.\nV = W_t/q₀ = A(M→∞)/q₀: đặc trưng về năng lượng. Đơn vị V.\nq₀: điện tích thử; W_t: thế năng."],
+[2,"Công của lực tĩnh điện; tính chất thế?","A = qQ/(4πε₀ε) · (1/r₁ − 1/r₂)\nr₁, r₂: khoảng cách đầu và cuối đến Q; ε: hằng số điện môi.\nCông không phụ thuộc đường đi, công theo đường kín bằng 0 (∮E⃗·dl⃗ = 0) nên trường tĩnh điện là trường thế."],
+[2,"Năng lượng hệ điện tích điểm, vật dẫn, tụ điện?","Hệ điện tích: W = ½ Σ qᵢVᵢ (Vᵢ: điện thế tại qᵢ do các điện tích khác).\nVật dẫn: W = ½QV = ½CV² = Q²/2C.\nTụ: W = ½QU = ½CU² = Q²/2C."],
+[2,"Cân bằng tĩnh điện của vật dẫn: định nghĩa, điều kiện, tính chất?","Định nghĩa: điện tích không còn chuyển động có hướng.\nĐiều kiện: E⃗ trong vật bằng 0; tại mặt ngoài E⃗ vuông góc bề mặt.\nTính chất: vật dẫn là vật đẳng thế; điện tích chỉ ở bề mặt; phân bố theo hình dạng, tập trung nhiều ở chỗ nhọn."],
+[3,"Cảm ứng từ của đoạn dòng điện thẳng; suy ra dòng dài vô hạn? (nhớ vẽ hình)","Phương: vuông góc mặt phẳng chứa dây và điểm M. Chiều: nắm tay phải.\nB = μ₀μI(cosθ₁ − cosθ₂)/(4πr), H = B/(μ₀μ)\nr: khoảng cách từ M đến dây; θ₁, θ₂: góc giữa chiều dòng điện và đường nối đầu, cuối đoạn dây tới M.\nDài vô hạn: θ₁ = 0, θ₂ = π ⇒ B = μ₀μI/(2πr)."],
+[3,"Lực từ lên đoạn dòng điện thẳng trong từ trường đều?","F⃗ = I l⃗ × B⃗, F = BIl sinα\nl: chiều dài đoạn dây; α: góc giữa l⃗ và B⃗.\nKhi vuông góc: F = BIl, F⃗ vuông góc cả dây và B⃗, chiều theo quy tắc bàn tay trái."],
+[3,"Năng lượng và mật độ năng lượng từ trường của ống dây?","W = ½LI²\nω = W/V = B²/(2μ₀μ) = ½BH\nL: hệ số tự cảm; I: dòng điện; V: thể tích ống; B, H: cảm ứng từ, cường độ từ trường."],
+[3,"Hiện tượng tự cảm; suất điện động và hệ số tự cảm?","Tự cảm: cảm ứng điện từ do chính dòng điện trong mạch biến thiên gây ra.\nE_tc = −L dI/dt\nỐng dây dài: L = μ₀μN²S/l\nN: số vòng; S: tiết diện; l: chiều dài ống."]];
+// [chương, đề, gợi ý, đáp án]
+const BT=[
+[0,"Vật thả từ khí cầu ở độ cao h, bỏ qua sức cản. Thời gian chạm đất khi khí cầu: a) bay lên v₁; b) hạ xuống v₂; c) đứng yên.","Vận tốc đầu của vật bằng vận tốc khí cầu. Chọn chiều dương xuống.","a) t = [v₁ + √(v₁² + 2gh)]/g\nb) t = [−v₂ + √(v₂² + 2gh)]/g\nc) t = √(2h/g)"],
+[0,"Tàu đang chạy v₁ thì vào đoạn cong dài S, bán kính R, chậm dần đều, đi hết trong thời gian t. Tính v, aₜ, aₙ, a ở cuối đoạn; vẽ hình.","S = v₁t + aₜt²/2.","aₜ = 2(S − v₁t)/t² (âm)\nv = 2S/t − v₁\naₙ = v²/R\na = √(aₜ² + aₙ²)\nHình: v⃗ tiếp tuyến, a⃗ₜ ngược v⃗, a⃗ₙ hướng tâm."],
+[0,"x = At³ + Bt² + Ct + D. a) Tìm v, a tại t₁, t₂. b) Vận tốc trung bình từ t₁ đến t₂.","Đạo hàm theo t; v_tb = Δx/Δt.","v = 3At² + 2Bt + C; a = 6At + 2B (thay t₁, t₂)\nv_tb = A(t₁² + t₁t₂ + t₂²) + B(t₁ + t₂) + C"],
+[0,"Đĩa bán kính R quay theo φ = at³ + bt² + c. Tìm aₜ, aₙ, a của điểm trên vành tại t; vẽ hình.","Tìm ω = dφ/dt, β = dω/dt.","ω = 3at² + 2bt; β = 6at + 2b\naₜ = Rβ; aₙ = Rω²\na = R√(β² + ω⁴)"],
+[0,"Ròng rọc cố định, dây nhẹ không giãn, hai vật m₁ và m₂ < m₁. Sau t giây hệ đi được s. Tính m₂ và sức căng dây.","Tìm a từ s = at²/2 (đổi s ra mét).","a = 2s/t²\nm₂ = m₁(g − a)/(g + a)\nT = m₁(g − a)"],
+[0,"Hệ 3 vật m₁, m₂, m₃: m₂ trên bàn (ma sát k), m₁ và m₃ treo hai bên qua ròng rọc. Tìm gia tốc và lực căng. (Đề cương thiếu hình, đây là sơ đồ giả định, m₁ đi xuống.)","Viết định luật II Newton cho từng vật.","a = g(m₁ − m₃ − km₂)/(m₁ + m₂ + m₃), khi m₁ − m₃ > km₂\nT₁ = m₁(g − a)\nT₃ = m₃(g + a)"],
+[0,"Đạn khối lượng m, vận tốc v₁, cắm vào gỗ sâu S. a) Lực cản trung bình. b) Gỗ chỉ dày S' < S thì vận tốc ra là bao nhiêu?","Định lý động năng; đổi S ra mét.","a) F = mv₁²/(2S)\nb) v = v₁√(1 − S'/S)"],
+[1,"m gam N₂ ở t₁ °C. a) Năng lượng chuyển động nhiệt. b) Phần tịnh tiến và quay. c) ΔU khi hạ xuống t₂.","μ = 28, i = 5 (3 tịnh tiến, 2 quay), T = t + 273.","a) U = (5/2)(m/28)RT₁\nb) W_tt = (3/2)(m/28)RT₁; W_q = (m/28)RT₁\nc) ΔU = (5/2)(m/28)R(t₂ − t₁) < 0"],
+[1,"Bình thể tích V chứa m₁ g He, m₂ g N₂ và N phân tử H₂ ở t °C. Tìm áp suất.","Cộng số mol.","p = (m₁/4 + m₂/28 + N/N_A) · R(t + 273)/V"],
+[1,"Bình chứa m kg khí áp suất P₁. Lấy bớt khí đến khi còn P₂, nhiệt độ không đổi. Lượng khí lấy ra?","V, T không đổi nên khối lượng tỉ lệ với áp suất.","Δm = m(1 − P₂/P₁)"],
+[1,"m gam H₂ ở t °C giãn đẳng áp đến thể tích gấp ba. Tìm Q, ΔU, công sinh ra.","T₂ = 3T₁; n = m/2; i = 5.","Với n = m/2, T₁ = t + 273:\nQ = 7nRT₁\nΔU = 5nRT₁\nA sinh ra = 2nRT₁"],
+[1,"Nung m gam N₂ từ t₁ đến t₂. Tìm Q và ΔU khi: a) đẳng tích; b) đẳng áp.","Cv = 5R/2; Cp = 7R/2.","n = m/28\na) Q = ΔU = (5/2)nR(t₂ − t₁)\nb) Q = (7/2)nR(t₂ − t₁); ΔU = (5/2)nR(t₂ − t₁)"],
+[1,"Máy hơi nước công suất P tiêu thụ m kg than trong t giờ, năng suất tỏa nhiệt λ kcal/kg, nguồn t₁, t₂. Tìm hiệu suất thực và hiệu suất Carnot.","P tính bằng W; 1 kcal = 4186 J.","η = 3600·P·t/(4186·m·λ)\nη_C = 1 − (t₂ + 273)/(t₁ + 273)"],
+[2,"Mặt cầu kim loại bán kính R trong chân không. Tìm điện tích khi: a) điện thế cầu V₁; b) điện thế cách mặt cầu d là V₂. c) Năng lượng điện trường trong và ngoài cầu ở câu a.","Ngoài cầu: V = q/(4πε₀r), r tính từ tâm.","a) q = 4πε₀RV₁\nb) q = 4πε₀(R + d)V₂\nc) Trong: 0. Ngoài: W = q²/(8πε₀R) = 2πε₀RV₁²"],
+[2,"Tam giác đều cạnh a, q₁ tại A, q₂ tại B. Tìm E và V tại C (hằng số điện môi ε).","Góc giữa E⃗₁, E⃗₂ là 60° nếu cùng dấu, 120° nếu trái dấu. k = 1/(4πε₀).","E₁ = k|q₁|/(εa²); E₂ = k|q₂|/(εa²)\nE = √(E₁² + E₂² ± E₁E₂) (+ cùng dấu, − trái dấu)\nV = k(q₁ + q₂)/(εa)"],
+[2,"Hình vuông ABCD cạnh a, q₁ tại C, q₂ tại D. Tìm V và E tại B.","BC = a, BD = a√2; góc giữa hai véc tơ là 45° (cùng dấu) hoặc 135° (trái dấu).","E₁ = k|q₁|/(εa²); E₂ = k|q₂|/(2εa²)\nE = √(E₁² + E₂² ± √2·E₁E₂)\nV = k(q₁ + q₂/√2)/(εa)"],
+[2,"Cầu nhỏ m, điện tích q treo cạnh mặt phẳng vô hạn tích điện đều thẳng đứng, dây lệch góc α. a) Mật độ điện mặt σ. b) Để lệch góc α' thì q' = ?","tanα = qE/(mg), E = σ/(2ε₀ε).","a) σ = 2ε₀ε·mg·tanα/q\nb) q' = q·tanα'/tanα"],
+[2,"Tụ phẳng điện môi ε, điện dung C, diện tích bản S. Điện tích q trong tụ chịu lực F. Tìm U, mật độ năng lượng, lực giữa hai bản.","E = F/q; d = ε₀εS/C.","U = Ed = ε₀εSF/(qC)\nw = ε₀ε(F/q)²/2\nLực hút giữa hai bản: f = wS"],
+[3,"Dây uốn thành hình vuông, dòng I, cảm ứng từ tại tâm là B. Tìm cạnh a.","4 đoạn, mỗi đoạn cách tâm a/2 (môi trường không khí).","a = 2√2·μ₀I/(πB)"],
+[3,"Dây uốn thành tam giác đều cạnh a, dòng I. Xác định B⃗ tại tâm.","Khoảng cách tâm đến cạnh: a/(2√3).","B = 9μ₀I/(2πa), vuông góc mặt phẳng tam giác, chiều nắm tay phải."],
+[3,"Hình thang cân ABCD: đáy bé CD = a, đáy lớn AB = b, dòng I chạy quanh khung. M là giao điểm hai cạnh bên kéo dài, cách đáy bé r. Tìm H tại M.","Hai cạnh bên đi qua M nên không gây từ trường tại M. M cách AB một đoạn rb/a.","H = I/(2πr) · a/√(4r² + a²) · (1 − a/b)\nVuông góc mặt phẳng hình, cùng chiều từ trường của CD."],
+[3,"Ba dòng thẳng dài song song đặt tại A, B, C thẳng hàng, AB = BC = a. I₁ = I₂ = I hướng ra, I₃ = 2I hướng vào. Tìm điểm trên AC có B = 0.","Đặt AM = x, xét chiều ba véc tơ trên từng đoạn AB, BC.","Trên AB: 1/x − 1/(a − x) + 2/(2a − x) = 0 ⇒ AM = 2a/3.\nTrên BC ba véc tơ cùng chiều nên không có điểm nào."],
+[3,"Khung vuông ABCD cạnh a đồng phẳng với dòng thẳng dài I; AD song song và cách dòng r. Tính từ thông qua khung.","Chia khung thành dải a·dx.","Φ = (μ₀Ia/2π)·ln[(r + a)/r]"],
+[3,"Ống dây đường kính D, hệ số tự cảm L, quấn sát k lớp bằng dây đường kính d. a) Số vòng. b) I để mật độ năng lượng bằng ω.","Số vòng trên một mét: n = k/d; bỏ qua bề dày các lớp.","a) N = 4Ld/(μ₀πkD²)\nb) I = (d/k)·√(2ω/μ₀)"],
+[3,"Ống dây dài l, tiết diện S. a) Tìm L, biết dòng biến thiên b A/s sinh suất điện động E. b) Từ thông qua tiết diện và năng lượng khi dòng là I.","L = E/b = μ₀N²S/l.","a) L = E/b\nb) Φ = I·√(μ₀LS/l); W = LI²/2"]];
+
+const all=[...LT.map((x,i)=>({id:"L"+i,c:x[0],t:0,n:"Lý thuyết "+(i+1),q:x[1],a:x[2]})),...BT.map((x,i)=>({id:"B"+i,c:x[0],t:1,n:"Bài "+(i+1),q:x[1],h:x[2],a:x[3]}))];
+let done=new Set(),ch=0,type=0,exam=[];
+const r=(a,b,s=1)=>Math.round((a+s*Math.floor(Math.random()*(Math.round((b-a)/s)+1)))*100)/100;
+const f=x=>x.toLocaleString("vi-VN",{maximumSignificantDigits:3});
+const G=9.8,R=8.314,K=9e9,M=4e-7*Math.PI,E0=8.85e-12;
+// mỗi mục: [chương, hàm sinh ra [đề, đáp số, đơn vị]]
+const SO=[
+[0,()=>{const h=r(50,300,10),v=r(2,12);return[`Khí cầu bay lên với v = ${v} m/s, ở độ cao ${h} m thì thả một vật. Sau bao lâu vật chạm đất?`,(v+Math.sqrt(v*v+2*G*h))/G,"s"]}],
+[0,()=>{const v=r(15,25),d=r(2,6),t=r(20,30),Rr=r(400,900,50),S=(v-d)*t,at=-2*d/t,u=v-2*d;return[`Tàu chạy ${v} m/s vào đoạn cong dài ${S} m, bán kính ${Rr} m, chậm dần đều, đi hết trong ${t} s. Tính gia tốc toàn phần ở cuối đoạn.`,Math.hypot(at,u*u/Rr),"m/s²"]}],
+[0,()=>{const A=r(1,4),B=r(1,6),C=r(1,9),t=r(1,5);return[`x = ${A}t³ + ${B}t² + ${C}t (m). Tính vận tốc tại t = ${t} s.`,3*A*t*t+2*B*t+C,"m/s"]}],
+[0,()=>{const a=r(1,3),b=r(1,4),t=r(1,3),Rr=r(.1,.5,.1),w=3*a*t*t+2*b*t;return[`Đĩa bán kính ${f(Rr)} m quay theo φ = ${a}t³ + ${b}t² (rad). Tính gia tốc toàn phần của điểm trên vành tại t = ${t} s.`,Rr*Math.hypot(6*a*t+2*b,w*w),"m/s²"]}],
+[0,()=>{const m=r(1,5,.5),s=r(50,200,10),t=r(1,3,.5),a=s/50/t/t;return[`Ròng rọc cố định, m₁ = ${f(m)} kg và m₂ < m₁. Sau ${f(t)} s hệ đi được ${s} cm. Tính m₂.`,m*(G-a)/(G+a),"kg"]}],
+[0,()=>{const m=r(5,20),v=r(200,600,50),S=r(5,20);return[`Đạn ${m} g bay với ${v} m/s cắm vào gỗ sâu ${S} cm. Tính lực cản trung bình.`,m/1000*v*v/(2*S/100),"N"]}],
+[1,()=>{const m=r(14,140,14),t=r(7,127,10);return[`Tính nội năng của ${m} g khí N₂ ở ${t} °C.`,2.5*m/28*R*(t+273),"J"]}],
+[1,()=>{const a=r(4,20,4),b=r(14,56,14),V=r(5,20),t=r(17,97,10);return[`Bình ${V} lít chứa ${a} g He và ${b} g N₂ ở ${t} °C. Tính áp suất.`,(a/4+b/28)*R*(t+273)/V,"kPa"]}],
+[1,()=>{const m=r(2,20,2),t=r(7,57,10);return[`${m} g H₂ ở ${t} °C giãn đẳng áp đến thể tích gấp ba. Tính nhiệt lượng nhận được.`,7*m/2*R*(t+273),"J"]}],
+[1,()=>{const m=r(14,140,14),a=r(10,50,10),d=r(50,200,10);return[`Nung đẳng tích ${m} g N₂ từ ${a} °C đến ${a+d} °C. Tính nhiệt lượng.`,2.5*m/28*R*d,"J"]}],
+[1,()=>{const P=r(60,100,5),q=r(50,90,5),t=r(2,6);return[`Máy hơi nước công suất ${P} kW tiêu thụ ${q*t} kg than trong ${t} giờ, than 7000 kcal/kg. Tính hiệu suất (%).`,P*3600*100/(q*7000*4.186),"%"]}],
+[2,()=>{const Rr=r(5,30),V=r(100,900,100);return[`Mặt cầu kim loại bán kính ${Rr} cm có điện thế ${V} V. Tính điện tích.`,Rr/100*V/K*1e9,"nC"]}],
+[2,()=>{const a=r(1,6),b=r(1,6),d=r(5,30,5);return[`Tam giác đều cạnh ${d} cm, q₁ = ${a} nC, q₂ = ${b} nC ở hai đỉnh, ε = 1. Tính E tại đỉnh còn lại.`,K*1e-9*Math.sqrt(a*a+b*b+a*b)/(d/100)**2,"V/m"]}],
+[2,()=>{const m=r(1,5),q=r(10,50,5),g=r(15,45,5);return[`Cầu ${m} g, điện tích ${q} nC treo cạnh mặt phẳng tích điện đứng, dây lệch ${g}°. Tính mật độ điện mặt σ (ε = 1).`,2*E0*m/1000*G*Math.tan(g*Math.PI/180)/(q*1e-9)*1e6,"μC/m²"]}],
+[3,()=>{const I=r(2,20),a=r(5,30,5);return[`Dây uốn thành hình vuông cạnh ${a} cm, dòng ${I} A. Tính B tại tâm.`,2*Math.SQRT2*M*I/(Math.PI*a/100)*1e6,"μT"]}],
+[3,()=>{const I=r(2,20),a=r(5,30,5);return[`Dây uốn thành tam giác đều cạnh ${a} cm, dòng ${I} A. Tính B tại tâm.`,9*M*I/(2*Math.PI*a/100)*1e6,"μT"]}],
+[3,()=>{const I=r(5,30,5),a=r(5,30,5),d=r(2,20,2);return[`Khung vuông cạnh ${a} cm đồng phẳng với dòng thẳng dài ${I} A, cạnh gần cách dòng ${d} cm. Tính từ thông qua khung.`,M*I*a/100/(2*Math.PI)*Math.log((d+a)/d)*1e9,"nWb"]}],
+[3,()=>{const b=r(50,200,10),E=r(1,10),I=r(2,10);return[`Dòng biến thiên ${b} A/s sinh suất điện động tự cảm ${E} V trong ống dây. Tính năng lượng từ trường khi I = ${I} A.`,E/b*I*I/2,"J"]}]];
+const sin=d=>Math.sin(d*Math.PI/180),cos=d=>Math.cos(d*Math.PI/180),deg=180/Math.PI;
+// [chương, khoảng số, đề, công thức, đơn vị]
+[
+[0,[[30,60,5],[.1,.4,.05]],"Vật trượt xuống mặt nghiêng góc {0}°, hệ số ma sát {1}. Tính gia tốc.",(a,k)=>G*(sin(a)-k*cos(a)),"m/s²"],
+[0,[[5,20,1],[5,80,5]],"Ném ngang vật với vận tốc {0} m/s từ độ cao {1} m. Tính tầm xa.",(v,h)=>v*Math.sqrt(2*h/G),"m"],
+[0,[[10,30,1],[.2,.6,.1]],"Xe chạy {0} m/s thì hãm phanh, hệ số ma sát {1}. Tính quãng đường đến khi dừng.",(v,k)=>v*v/(2*k*G),"m"],
+[0,[[1,9,1],[2,10,1],[1,9,1]],"Vật {0} kg chạy {1} m/s va chạm mềm vào vật {2} kg đứng yên. Tính vận tốc chung.",(a,v,b)=>a*v/(a+b),"m/s"],
+[0,[[20,100,10],[5,50,5],[0,60,15]],"Lực {0} N kéo vật đi {1} m, hợp với phương đi góc {2}°. Tính công.",(F,s,a)=>F*s*cos(a),"J"],
+[0,[[2,40,2]],"Vật trượt không ma sát, không vận tốc đầu, từ độ cao {0} m. Tính vận tốc ở chân dốc.",h=>Math.sqrt(2*G*h),"m/s"],
+[0,[[1,5,1],[2,8,1],[.5,2,.5]],"Vật {0} kg buộc dây quay tròn thẳng đứng bán kính {2} m, qua điểm thấp nhất với {1} m/s. Tính sức căng dây.",(m,v,l)=>m*(G+v*v/l),"N"],
+[1,[[7,127,10]],"Tính vận tốc căn quân phương của phân tử O₂ ở {0} °C.",t=>Math.sqrt(3*R*(t+273)/.032),"m/s"],
+[1,[[1,5,1],[27,127,10],[2,5,1]],"{0} mol khí giãn đẳng nhiệt ở {1} °C, thể tích tăng {2} lần. Tính công khí sinh ra.",(n,t,k)=>n*R*(t+273)*Math.log(k),"J"],
+[1,[[1,5,.5],[7,47,10],[77,177,10]],"Khí trong bình kín có áp suất {0} at ở {1} °C. Tính áp suất ở {2} °C.",(p,a,b)=>p*(b+273)/(a+273),"at"],
+[1,[[.5,5,.5],[10,80,10]],"Tính nhiệt để {0} kg nước đá ở 0 °C thành nước {1} °C (λ = 334 kJ/kg, c = 4,18 kJ/kg.K).",(m,t)=>m*(334+4.18*t),"kJ"],
+[1,[[.2,2,.2]],"Ống mao dẫn đường kính {0} mm nhúng trong nước (σ = 0,073 N/m, dính ướt hoàn toàn). Tính độ cao cột nước.",d=>4*.073/(1000*G*d/1000)*1000,"mm"],
+[1,[[2,20,1]],"Đoạn dây dài {0} cm trượt trên khung có màng xà phòng (σ = 0,04 N/m). Tính lực căng mặt ngoài lên dây.",l=>2*.04*l/100*1000,"mN"],
+[1,[[500,2000,100],[400,600,20],[280,320,10]],"Động cơ Carnot nhận {0} J từ nguồn {1} K, nguồn lạnh {2} K. Tính công sinh ra.",(Q,a,b)=>Q*(1-b/a),"J"],
+[2,[[1,9,1],[1,9,1],[5,30,5]],"Hai điện tích {0} μC và {1} μC cách nhau {2} cm trong không khí. Tính lực tương tác.",(a,b,d)=>K*a*b*1e-12/(d/100)**2,"N"],
+[2,[[1,20,1],[5,50,5]],"Tính điện thế do điện tích {0} nC gây ra cách nó {1} cm.",(q,d)=>K*q*1e-9/(d/100),"V"],
+[2,[[1,9,1],[1,9,1],[5,20,5],[30,60,10]],"Đưa điện tích {1} μC từ khoảng cách {2} cm ra {3} cm so với điện tích {0} μC. Tính công lực điện.",(Q,q,a,b)=>K*Q*q*1e-12*(100/a-100/b),"J"],
+[2,[[2,7,1],[100,500,50],[1,5,1]],"Tụ phẳng ε = {0}, diện tích bản {1} cm², khoảng cách {2} mm. Tính điện dung.",(e,S,d)=>e*E0*S*1e-4/(d/1000)*1e12,"pF"],
+[2,[[1,50,1],[50,500,50]],"Tụ {0} μF tích điện đến {1} V. Tính năng lượng.",(C,U)=>C*1e-6*U*U/2,"J"],
+[2,[[2,12,1],[2,12,1]],"Hai tụ {0} μF và {1} μF mắc nối tiếp. Tính điện dung bộ tụ.",(a,b)=>a*b/(a+b),"μF"],
+[2,[[1,9,1],[10,60,10]],"Hai điện tích +{0} nC và −{0} nC cách nhau {1} cm. Tính E tại trung điểm.",(q,d)=>8*K*q*1e-9/(d/100)**2,"V/m"],
+[2,[[1,20,1]],"Mặt phẳng rất rộng tích điện đều σ = {0} μC/m² trong không khí. Tính E.",s=>s*1e-6/(2*E0)/1000,"kV/m"],
+[3,[[2,30,1],[2,20,1]],"Dây thẳng dài có dòng {0} A. Tính B cách dây {1} cm.",(I,d)=>M*I/(2*Math.PI*d/100)*1e6,"μT"],
+[3,[[10,200,10],[1,10,1],[5,20,1]],"Cuộn tròn {0} vòng, dòng {1} A, bán kính {2} cm. Tính B tại tâm.",(N,I,a)=>M*N*I/(2*a/100)*1000,"mT"],
+[3,[[.1,1,.1],[2,20,1],[10,50,5],[30,90,15]],"Đoạn dây dài {2} cm, dòng {1} A, hợp góc {3}° với từ trường đều {0} T. Tính lực từ.",(B,I,l,a)=>B*I*l/100*sin(a),"N"],
+[3,[[1,20,1],[.1,1,.1]],"Proton bay vuông góc từ trường {1} T với vận tốc {0}·10⁵ m/s. Tính bán kính quỹ đạo (m = 1,67·10⁻²⁷ kg, e = 1,6·10⁻¹⁹ C).",(v,B)=>1.67e-27*v*1e5/(1.6e-19*B)*1000,"mm"],
+[3,[[200,2000,100],[20,80,10],[1,10,1]],"Ống dây dài {1} cm có {0} vòng, dòng {2} A. Tính B trong ống.",(N,l,I)=>M*N*I/(l/100)*1000,"mT"],
+[3,[[200,2000,100],[20,80,10],[5,30,5]],"Ống dây {0} vòng, dài {1} cm, tiết diện {2} cm². Tính hệ số tự cảm.",(N,l,S)=>M*N*N*S*1e-4/(l/100)*1000,"mH"],
+[3,[[50,500,50],[2,20,2],[.1,.5,.1]],"Khung {0} vòng, từ thông mỗi vòng giảm {1} mWb trong {2} s. Tính suất điện động cảm ứng.",(N,p,t)=>N*p/1000/t,"V"],
+[3,[[.1,1.5,.1]],"Tính mật độ năng lượng từ trường khi B = {0} T trong không khí.",B=>B*B/(2*M),"J/m³"],
+[4,[[400,700,20],[1,3,.5],[.5,2,.5]],"Giao thoa Young: λ = {0} nm, D = {1} m, a = {2} mm. Tính khoảng vân.",(l,D,a)=>l*D/a/1000,"mm"],
+[4,[[400,700,20],[1,3,.5],[.5,2,.5],[1,5,1]],"Young: λ = {0} nm, D = {1} m, a = {2} mm. Vân tối thứ {3} cách vân trung tâm bao nhiêu?",(l,D,a,k)=>(k-.5)*l*D/a/1000,"mm"],
+[4,[[420,700,20],[1.3,1.5,.05]],"Màng mỏng chiết suất {1} trong không khí, ánh sáng {0} nm chiếu vuông góc. Tính bề dày nhỏ nhất để phản xạ cực đại.",(l,n)=>l/(4*n),"nm"],
+[4,[[400,700,20],[1,10,1],[1,5,.5]],"Vân tròn Newton phản xạ: λ = {0} nm, bán kính thấu kính {2} m. Tính bán kính vân tối thứ {1}.",(l,k,a)=>Math.sqrt(k*l*1e-9*a)*1000,"mm"],
+[4,[[400,700,20],[1,3,.5],[.1,.5,.1]],"Nhiễu xạ một khe rộng {2} mm, λ = {0} nm, màn cách {1} m. Tính bề rộng cực đại giữa.",(l,D,b)=>2*l*D/b/1000,"mm"],
+[4,[[100,500,50],[400,700,20],[1,2,1]],"Cách tử {0} vạch/mm, λ = {1} nm. Tính góc nhiễu xạ cực đại bậc {2}.",(N,l,k)=>Math.asin(k*l*N*1e-6)*deg,"độ"],
+[4,[[10,100,10],[15,75,15]],"Ánh sáng phân cực cường độ {0} W/m² qua kính phân tích lệch góc {1}°. Tính cường độ ló ra.",(I,a)=>I*cos(a)**2,"W/m²"],
+[4,[[1.3,1.8,.05]],"Tính góc tới Brewster từ không khí vào môi trường chiết suất {0}.",n=>Math.atan(n)*deg,"độ"],
+[4,[[1.3,1.8,.05]],"Tính góc giới hạn phản xạ toàn phần từ môi trường chiết suất {0} ra không khí.",n=>Math.asin(1/n)*deg,"độ"],
+[4,[[10,20,1],[25,60,5]],"Vật cách thấu kính hội tụ tiêu cự {0} cm một đoạn {1} cm. Tính khoảng cách ảnh.",(F,d)=>d*F/(d-F),"cm"],
+[5,[[10,100,10],[2,10,1],[5,40,5]],"Có {0} g chất phóng xạ, chu kỳ bán rã {1} ngày. Còn lại bao nhiêu sau {2} ngày?",(m,T,t)=>m*2**(-t/T),"g"],
+[5,[[10,100,10],[2,10,1],[5,40,5]],"{0} g chất phóng xạ, T = {1} ngày. Khối lượng đã phân rã sau {2} ngày?",(m,T,t)=>m*(1-2**(-t/T)),"g"],
+[5,[[1,10,1]],"Tính độ phóng xạ của {0} g Ra-226 (T = 1600 năm).",m=>Math.LN2/(1600*3.156e7)*m/226*6.022e23/1e9,"GBq"],
+[5,[[2,30,1],[4,64,4]],"Chu kỳ bán rã {0} giờ. Sau bao lâu độ phóng xạ giảm {1} lần?",(T,k)=>T*Math.log2(k),"giờ"],
+[5,[[1,20,1]],"Có bao nhiêu hạt nhân trong {0} mg Ce-144? Đáp số theo đơn vị 10¹⁸ hạt.",m=>m/1000/144*6.022e23/1e18,"·10¹⁸"],
+[5,[[.01,.2,.01]],"Độ hụt khối {0} u ứng với năng lượng bao nhiêu (1 u = 931,5 MeV/c²)?",u=>u*931.5,"MeV"],
+[5,[[200,700,20]],"Tính năng lượng photon bước sóng {0} nm (hc = 1240 eV.nm).",l=>1240/l,"eV"],
+[5,[[200,280,10],[2,4,.5]],"Ánh sáng {0} nm chiếu vào kim loại có công thoát {1} eV. Tính động năng cực đại của electron (hc = 1240 eV.nm).",(l,A)=>1240/l-A,"eV"],
+[5,[[50,500,50]],"Tính bước sóng de Broglie của electron tăng tốc qua {0} V.",U=>1.226/Math.sqrt(U),"nm"],
+[5,[[3000,8000,500]],"Vật đen ở {0} K. Tính bước sóng bức xạ mạnh nhất (b = 2,898·10⁻³ m.K).",T=>2.898e6/T,"nm"]
+].forEach(([c,g,s,fn,u])=>SO.push([c,()=>{const v=g.map(a=>r(...a));return[s.replace(/\{(\d)\}/g,(_,i)=>v[i].toLocaleString("vi-VN")),fn(...v),u]}]));
+// mỗi chương: [cơ bản, giải nhanh]
+const CT=[
+[`Thẳng biến đổi đều: v = v₀ + at; s = v₀t + at²/2; v² − v₀² = 2as
+Tròn: v = ωR; aₜ = βR; aₙ = v²/R; a = √(aₜ² + aₙ²)
+Newton: ΣF⃗ = ma⃗; Fₘₛ = kN; quay: M = Iβ
+Động lượng: p⃗ = mv⃗; F⃗Δt = Δp⃗
+Công, năng lượng: A = Fs cosα; Wđ = mv²/2; Wt = mgh`,
+`Ném xiên từ mặt đất: H = v²sin²α/2g; L = v²sin2α/g; t = 2v sinα/g
+Quãng đường trong giây thứ n (không đổi chiều): s = v₀ + a(n − 0,5)
+Hai nửa quãng đường v₁, v₂: v_tb = 2v₁v₂/(v₁ + v₂)
+Mặt nghiêng: xuống a = g(sinα − k cosα); lên thì chậm dần g(sinα + k cosα)
+Ròng rọc cố định: a = (m₁ − m₂)g/(m₁ + m₂); T = 2m₁m₂g/(m₁ + m₂)
+Va chạm mềm vào vật đứng yên, động năng mất: m₁m₂v²/2(m₁ + m₂)
+Con lắc thả từ góc α₀, lực căng ở đáy: T = mg(3 − 2cosα₀)`],
+[`pV = nRT; n = m/μ; T = t + 273
+U = (i/2)nRT; v_c = √(3RT/μ) (μ tính bằng kg/mol)
+ΔU = Q + A (nhận thì dương)
+Cv = iR/2; Cp = (i + 2)R/2
+Đoạn nhiệt: pV^γ = const, γ = (i + 2)/i
+Carnot: η = 1 − T₂/T₁
+Mao dẫn: h = 4σcosθ/(ρgd); nóng chảy: Q = λm`,
+`Đẳng áp: công sinh : ΔU : Q = 2 : i : (i + 2)
+Đẳng nhiệt: ΔU = 0; Q = công sinh = nRT ln(V₂/V₁)
+Đoạn nhiệt: công nhận = (p₂V₂ − p₁V₁)/(γ − 1)
+Rút khí ở V, T không đổi: Δm = m(1 − p₂/p₁)
+Máy lạnh Carnot: ε = T₂/(T₁ − T₂)`],
+[`k = 1/4πε₀ = 9·10⁹; F = k|q₁q₂|/εr²
+Điện tích điểm: E = k|q|/εr²; V = kq/εr
+A = q(V₁ − V₂); điện trường đều U = Ed
+Tụ phẳng: C = εε₀S/d; W = CU²/2 = Q²/2C; w = εε₀E²/2
+Song song: C = C₁ + C₂; nối tiếp: 1/C = 1/C₁ + 1/C₂`,
+`Mặt phẳng vô hạn: E = σ/2εε₀; dây dài: E = λ/2πεε₀r
+Trục vòng tròn: E = kqx/ε(x² + R²)^1,5, cực đại tại x = R/√2
+Điểm E = 0 giữa hai điện tích cùng dấu: r₁/r₂ = √(q₁/q₂)
+Tụ nối nguồn: U không đổi. Ngắt nguồn: Q không đổi
+Nối hai tụ cùng cực: U = (C₁U₁ + C₂U₂)/(C₁ + C₂)`],
+[`Dây dài: B = μ₀μI/2πr; tâm vòng tròn: B = μ₀μNI/2R
+Ống dây: B = μ₀μNI/l; L = μ₀μN²S/l
+Lực: F = BIl sinα; Lorentz f = |q|vB sinα
+Từ thông Φ = BS cosα; e = −N dΦ/dt; e_tc = −L dI/dt
+W = LI²/2; w = B²/2μ₀μ`,
+`Tâm hình vuông: B = 2√2μ₀I/πa; tam giác đều: B = 9μ₀I/2πa
+Cung tròn góc α (rad), tại tâm: B = μ₀Iα/4πR
+Hai dây song song, lực mỗi mét: μ₀I₁I₂/2πd (cùng chiều hút)
+Hạt vào vuông góc B: R = mv/|q|B; T = 2πm/|q|B
+Thanh tịnh tiến: e = Blv; thanh quay quanh một đầu: e = Bωl²/2`],
+[`Young: i = λD/a; sáng x = ki; tối x = (k + 0,5)i
+Màng mỏng: ΔL = 2e√(n² − sin²i) + λ/2
+Một khe, cực tiểu: b sinφ = kλ; cách tử, cực đại: d sinφ = kλ
+Malus: I = I₀cos²α; Brewster: tan i = n₂/n₁
+Thấu kính: 1/f = 1/d + 1/d'`,
+`Trong môi trường chiết suất n: i' = i/n
+Bản mỏng dày e trước một khe, hệ vân dịch: (n − 1)eD/a
+Newton phản xạ: tối r = √(kRλ); sáng r = √((k − 0,5)Rλ)
+Bậc cách tử lớn nhất: k < d/λ
+Ánh sáng tự nhiên qua hai kính: I = (I₀/2)cos²α (bỏ hấp thụ)`],
+[`Phóng xạ: N = N₀·2^(−t/T); λ = ln2/T; H = λN
+N = (m/A)N_A; ΔE = Δm·c²
+Photon: ε = hc/λ; quang điện: hc/λ = A + Wđmax
+De Broglie: λ = h/p
+Bức xạ: λ_max = b/T; R = σT⁴`,
+`ε (eV) = 1240/λ (nm)
+Electron tăng tốc qua U vôn (phi tương đối): λ ≈ 1,226/√U nm
+Tuổi mẫu: t = T·log₂(N₀/N)
+1 u.c² = 931,5 MeV
+Compton: Δλ = 2×2,43 pm×sin²(θ/2)`]];
+function congthuc(){
+ $("stat").textContent="Nhớ xem điều kiện áp dụng trước khi dùng công thức giải nhanh.";
+ ["Công thức cơ bản","Công thức giải nhanh"].forEach((s,i)=>{
+  const e=document.createElement("article");e.innerHTML="<strong></strong><div style='white-space:pre-line'></div>";
+  e.firstChild.textContent=s;e.lastChild.textContent=CT[ch][i];$("list").append(e)})}
+// lời giải theo đúng thứ tự SO; {i} là số thứ i trong đề, | là xuống dòng
+const GIAI=[
+"Vật rời khí cầu vẫn giữ vận tốc {0} m/s hướng lên (quán tính), sau đó chỉ chịu trọng lực.|Chọn chiều dương xuống: h = −vt + gt²/2.|Thay số: {1} = −{0}t + 4,9t². Lấy nghiệm dương.",
+"Chậm dần đều nên S = v₀t + aₜt²/2, suy ra aₜ = 2({1} − {0}×{3})/{3}².|Vận tốc cuối v = v₀ + aₜt.|Đường cong làm đổi hướng v nên có aₙ = v²/{2}.|aₜ ⟂ aₙ nên a = √(aₜ² + aₙ²).",
+"Vận tốc là đạo hàm của tọa độ: v = 3At² + 2Bt + C.|Thay số: v = 3×{0}×{3}² + 2×{1}×{3} + {2}.",
+"ω = φ' = 3×{1}t² + 2×{2}t; β = ω' = 6×{1}t + 2×{2}, thay t = {3}.|aₜ = βR do tốc độ đổi; aₙ = ω²R do hướng đổi, R = {0}.|a = √(aₜ² + aₙ²).",
+"Hệ xuất phát từ nghỉ: s = at²/2 nên a = 2s/t², s = {2} cm đổi ra m, t = {1} s.|Vật 1: m₁g − T = m₁a. Vật 2: T − m₂g = m₂a.|Cộng hai phương trình để khử T: m₂ = {0}(g − a)/(g + a).",
+"Lực cản làm đạn mất hết động năng: 0 − mv²/2 = −F·s.|Đổi m = {0} g ra kg, s = {2} cm ra m.|F = m×{1}²/(2s).",
+"Năng lượng nhiệt của khí lý tưởng là nội năng U = (i/2)nRT.|N₂ hai nguyên tử: i = 5; n = {0}/28; T = {1} + 273.",
+"Các khí không phản ứng nên áp suất do tổng số mol (Dalton).|n = {1}/4 + {2}/28; T = {3} + 273.|p = nRT/V với V = {0} lít; J/lít chính là kPa.",
+"Đẳng áp: V tỉ lệ T, nên V gấp 3 thì T₂ = 3T₁.|Q = nCpΔT = n(7R/2)(2T₁) = 7nRT₁.|n = {0}/2; T₁ = {1} + 273.",
+"Đẳng tích nên không sinh công, Q = ΔU = n(5R/2)ΔT.|n = {0}/28; ΔT = {2} − {1}.",
+"Hiệu suất = công có ích / nhiệt do than tỏa ra.|A = {0} kW × {2} h × 3600 (kJ).|Q = {1} kg × 7000 kcal × 4,186 (kJ). η = A/Q × 100%.",
+"Quả cầu dẫn là vật đẳng thế, điện thế như điện tích điểm đặt ở tâm: V = kq/R.|q = VR/k = {1} × ({0}/100)/9·10⁹.",
+"E₁ = kq₁/r², E₂ = kq₂/r² với r = {0} cm.|Hai điện tích cùng dương nên hai véc tơ hợp góc 60°.|Cộng véc tơ: E² = E₁² + E₂² + 2E₁E₂cos60°.",
+"Cầu cân bằng dưới trọng lực, lực điện (ngang) và lực căng.|Chiếu lên hai phương: tan {2}° = qE/mg.|Mặt phẳng: E = σ/2ε₀, nên σ = 2ε₀mg·tanα/q, m = {0} g, q = {1} nC.",
+"Tâm cách mỗi cạnh a/2, hai đầu cạnh nhìn dưới góc ±45°.|B một cạnh = μ₀I(2sin45°)/(4π·a/2). Bốn véc tơ cùng chiều nên nhân 4: B = 2√2μ₀I/πa.|I = {1} A, a = {0} cm.",
+"Tâm cách mỗi cạnh a/(2√3), góc nhìn ±60°.|B một cạnh = 3μ₀I/2πa; ba cạnh cùng chiều nên B = 9μ₀I/2πa.|I = {1} A, a = {0} cm.",
+"B giảm theo x nên chia khung thành dải dΦ = B·a·dx, B = μ₀I/2πx.|Lấy tích phân từ d đến d + a: Φ = (μ₀Ia/2π)ln((d+a)/d).|a = {0} cm, I = {1} A, d = {2} cm.",
+"Từ e = L·dI/dt: L = {1}/{0}.|Năng lượng W = LI²/2 với I = {2}.",
+"Phân tích trọng lực: mg sinα kéo xuống, mg cosα ép vào mặt nên ma sát = k·mg cosα.|ma = mg sinα − k·mg cosα.|a = 9,8(sin{0}° − {1}·cos{0}°).",
+"Tách hai phương độc lập: ngang thẳng đều, đứng rơi tự do.|t = √(2×{1}/g); L = {0}·t.",
+"Chỉ ma sát sinh công, làm mất động năng: mv²/2 = kmg·s.|s = {0}²/(2×{1}×9,8).",
+"Va chạm mềm: hệ kín theo phương ngang nên bảo toàn động lượng (động năng không bảo toàn).|{0}×{1} = ({0} + {2})V.",
+"Chỉ thành phần lực dọc đường đi sinh công.|A = F·s·cosα = {0}×{1}×cos{2}°.",
+"Không ma sát nên cơ năng bảo toàn: mgh = mv²/2.|v = √(2×9,8×{0}).",
+"Ở đáy, hợp lực hướng tâm (lên): T − mg = mv²/R.|T = {0}(9,8 + {2}²/{1}).",
+"Từ động năng trung bình 3kT/2 suy ra v = √(3RT/μ).|μ = 0,032 kg/mol, T = {0} + 273.",
+"T không đổi nên p = nRT/V, công A = ∫p dV = nRT ln(V₂/V₁).|A = {0}×8,314×({1}+273)×ln{2}.",
+"Bình kín: V không đổi nên p/T không đổi (T tính bằng K).|p₂ = {0}×({2}+273)/({1}+273).",
+"Hai giai đoạn: nóng chảy (nhiệt độ không đổi) rồi nước nóng lên.|Q = {0}×(334 + 4,18×{2}).",
+"Lực căng quanh miệng ống đỡ trọng lượng cột nước: σπd = ρg(πd²/4)h.|h = 4σ/(ρgd), d = {0} mm đổi ra m.",
+"Màng xà phòng có HAI mặt nên F = 2σl.|F = 2×0,04×({0}/100).",
+"Carnot: η = 1 − T₂/T₁ = A/Q.|A = {0}(1 − {2}/{1}).",
+"Định luật Coulomb: F = kq₁q₂/r².|F = 9·10⁹×{0}×{1}·10⁻¹²/({2}/100)².",
+"Điện thế điện tích điểm V = kq/r, gốc ở vô cực.|V = 9·10⁹×{0}·10⁻⁹/({1}/100).",
+"Lực điện là lực thế: A = q(V₁ − V₂) = kQq(1/r₁ − 1/r₂).|q = {0} μC, Q = {3} μC, r₁ = {1} cm, r₂ = {2} cm.",
+"Tụ phẳng: C = εε₀S/d, đổi S ra m², d ra m.|C = {0}×8,85·10⁻¹²×{1}·10⁻⁴/({2}·10⁻³).",
+"Năng lượng bằng công tích điện: W = CU²/2.|W = {0}·10⁻⁶×{1}²/2.",
+"Nối tiếp thì Q bằng nhau, U cộng lại nên 1/C = 1/C₁ + 1/C₂.|C = {0}×{1}/({0}+{1}).",
+"Tại trung điểm, hai véc tơ E cùng hướng về điện tích âm nên cộng độ lớn.|E = 2kq/(d/2)², q = {0} nC, d = {2} cm.",
+"Định lý Gauss: thông lượng qua hai đáy 2ES = σS/ε₀.|E = σ/2ε₀, σ = {0} μC/m².",
+"Dòng thẳng dài: B = μ₀I/2πr.|I = {0} A, r = {1} cm.",
+"Mỗi phần tử dòng cho B cùng hướng tại tâm; N vòng: B = μ₀NI/2R.|N = {0}, I = {1}, R = {2} cm.",
+"Lực Ampe chỉ do thành phần B vuông góc dây: F = BIl sinα.|B = {3}, I = {1}, l = {0} cm, α = {2}°.",
+"Lực Lorentz vuông góc v nên đóng vai trò lực hướng tâm: evB = mv²/R.|R = mv/eB, v = {1}·10⁵, B = {0}.",
+"Ống dài, từ trường đều bên trong: B = μ₀(N/l)I.|N = {1}, l = {0} cm, I = {2}.",
+"Từ thông toàn phần NBS = LI, thay B = μ₀NI/l được L = μ₀N²S/l.|N = {0}, l = {1} cm, S = {2} cm².",
+"Faraday: e = N·ΔΦ/Δt.|e = {0}×{1}·10⁻³/{2}.",
+"Mật độ năng lượng w = B²/2μ₀.|B = {0} T.",
+"Vân sáng khi hiệu đường đi ax/D = kλ, khoảng cách hai vân là i = λD/a.|λ = {0} nm, D = {1} m, a = {2} mm.",
+"Vân tối khi hiệu đường đi bằng số bán nguyên λ; vân tối thứ k ở x = (k − 0,5)i.|k = {3}, i = λD/a với λ = {0} nm, D = {1}, a = {2} mm.",
+"Chỉ mặt trên phản xạ đổi pha nửa sóng, nên cực đại khi 2ne = λ/2.|e = {1}/(4×{0}).",
+"Bề dày nêm không khí e = r²/2R; vân tối phản xạ khi 2e = kλ.|r = √(kλR): λ = {0} nm, k = {2}, R = {1} m.",
+"Cực tiểu đầu tiên b sinφ = ±λ, nên cực đại giữa rộng 2λD/b.|λ = {1} nm, D = {2} m, b = {0} mm.",
+"Cực đại cách tử: d sinφ = kλ, chu kỳ d = 1/{0} mm.|sinφ = {2}×{1}·10⁻⁶×{0}.",
+"Kính chỉ cho qua thành phần biên độ Ecosα, cường độ tỉ lệ bình phương biên độ.|I = {0}cos²{1}°.",
+"Góc Brewster: tia phản xạ ⟂ tia khúc xạ, suy ra tan i = n.|i = arctan {0}.",
+"Góc giới hạn khi góc khúc xạ bằng 90°: n sin i = 1.|i = arcsin(1/{0}).",
+"Công thức thấu kính 1/f = 1/d + 1/d'.|d' = {1}×{0}/({1} − {0}).",
+"Cứ sau mỗi chu kỳ còn một nửa: m = m₀·2^(−t/T).|m = {0}×2^(−{2}/{1}).",
+"Phần đã rã = ban đầu trừ còn lại.|Δm = {0}(1 − 2^(−{2}/{1})).",
+"H = λN, λ = ln2/T (T đổi ra giây).|N = ({0}/226)×6,022·10²³; T = 1600 năm.",
+"H = H₀·2^(−t/T) và H₀/H = k nên t = T·log₂k.|t = {0}×log₂{1}.",
+"Số mol nhân số Avogadro.|N = ({0}·10⁻³/144)×6,022·10²³.",
+"Hệ thức Einstein E = Δm·c².|E = {0}×931,5.",
+"Photon mang năng lượng hc/λ.|ε = 1240/{0}.",
+"Einstein: photon = công thoát + động năng cực đại.|W = 1240/{0} − {1}.",
+"eU = p²/2m và λ = h/p, suy ra λ ≈ 1,226/√U (nm).|U = {0} V.",
+"Định luật Wien: λmax = b/T, đổi m sang nm.|λ = 2,898·10⁶/{0}."];
+// giải thích cho 25 bài đề cương
+const BTG=[
+"Vật giữ vận tốc khí cầu lúc thả rồi chỉ chịu trọng lực. Viết h = v₀t + gt²/2 theo chiều xuống (bay lên: v₀ = −v₁; hạ: v₀ = v₂) và lấy nghiệm dương.",
+"Chậm dần đều cho aₜ không đổi, tìm từ quãng đường; sau đó v = v₁ + aₜt. Đường cong sinh thêm aₙ vuông góc với aₜ.",
+"v = dx/dt, a = dv/dt. Vận tốc trung bình là [x(t₂) − x(t₁)]/(t₂ − t₁), khai triển hiệu lập phương rồi rút gọn.",
+"Đạo hàm góc quay hai lần được ω, β. aₜ do độ lớn vận tốc đổi, aₙ do hướng đổi.",
+"Dây không giãn nên hai vật cùng a. Viết Newton cho từng vật rồi cộng để khử T.",
+"Chiếu theo chiều chuyển động: m₁g − T₁ = m₁a; T₁ − T₃ − km₂g = m₂a; T₃ − m₃g = m₃a. Cộng ba phương trình khử lực căng.",
+"Công lực cản bằng độ biến thiên động năng: −FS = −mv₁²/2. Gỗ mỏng thì mv²/2 = mv₁²/2 − FS'.",
+"Mỗi bậc tự do nhận kT/2. N₂ có 3 bậc tịnh tiến, 2 bậc quay nên chia nội năng theo tỉ lệ 3 : 2.",
+"Định luật Dalton: áp suất hỗn hợp ứng với tổng số mol; số mol H₂ là N/N_A.",
+"pV = (m/μ)RT, với V, μ, T không đổi thì m tỉ lệ p.",
+"Đẳng áp nên T tỉ lệ V. Q = nCpΔT, ΔU = nCvΔT, công bằng Q − ΔU.",
+"Đẳng tích: công bằng 0 nên Q = ΔU. Đẳng áp: tốn thêm nhiệt để sinh công. ΔU chỉ phụ thuộc nhiệt độ nên hai quá trình bằng nhau.",
+"Hiệu suất thực là công chia nhiệt tỏa của than (cùng đơn vị J). Carnot chỉ phụ thuộc nhiệt độ Kelvin, là giới hạn trên.",
+"Cầu dẫn đẳng thế, bên ngoài giống điện tích điểm ở tâm, nên r = R + d. Bên trong E = 0; tích phân ε₀E²/2 từ R đến vô cực cho năng lượng bên ngoài.",
+"Nguyên lý chồng chất: E cộng véc tơ (định lý cos), V là đại lượng vô hướng nên cộng đại số, giữ dấu q.",
+"Xác định khoảng cách từ C, D đến B rồi chồng chất: E cộng véc tơ, V cộng đại số.",
+"Ba lực cân bằng, chiếu lên phương ngang và đứng được tanα = qE/mg. σ không đổi nên q tỉ lệ tanα.",
+"Từ lực suy ra E = F/q; điện trường đều nên U = Ed. Mỗi bản chỉ chịu trường của bản kia (E/2) nên f = QE/2.",
+"Tính B một cạnh bằng công thức đoạn thẳng, bốn cạnh cùng chiều nên nhân 4, rồi giải ra a.",
+"Tính B một cạnh với r = a/(2√3), góc 60° và 120°, rồi nhân 3 vì cùng chiều.",
+"Đoạn có đường kéo dài qua M thì dl song song r nên không gây từ trường. Hai đáy có dòng ngược chiều nên trừ nhau.",
+"B tổng bằng 0 khi các véc tơ cùng phương triệt tiêu. Xét chiều bằng quy tắc nắm tay phải trên từng đoạn.",
+"Từ trường không đều theo khoảng cách nên phải tích phân từng dải.",
+"Ống dài N = n·l, L = μ₀n²lS = μ₀nNS. Quấn sát k lớp thì n = k/d. Mật độ năng lượng B²/2μ₀ với B = μ₀nI.",
+"Định nghĩa e = L·dI/dt cho L. Từ L = μ₀N²S/l tìm N, rồi Φ = BS = μ₀NIS/l."];
+function tinh(){
+ $("stat").textContent="Lấy g = 9,8 m/s². Sai số cho phép 2%. Không gõ dấu ngăn hàng nghìn.";
+ SO.filter(x=>x[0]===ch).forEach(x=>{
+  const e=document.createElement("article");
+  const make1=()=>{const[q,v,u]=x[1]();e.innerHTML=`<p></p><input inputmode="decimal" size="10" aria-label="Đáp số" style="font:inherit"> ${u} <p role="status"></p>`;
+   const p=e.querySelectorAll("p"),inp=e.querySelector("input");p[0].textContent=q;
+   btn(e,"Kiểm tra",false,()=>{const s=inp.value.trim().replace(",",".");p[1].textContent=!s||isNaN(s)?"Nhập một số, ví dụ 2,5.":Math.abs(s-v)<=.02*Math.abs(v)?"Đúng.":"Chưa đúng, kiểm tra lại công thức và đơn vị."});
+   btn(e,"Xem lời giải",false,()=>{const n=q.match(/\d+(?:[.,]\d+)*/g);p[1].style.whiteSpace="pre-line";p[1].textContent=GIAI[SO.indexOf(x)].replace(/\{(\d)\}/g,(_,i)=>n[i]).split("|").join("\n")+`\nĐáp số: ${f(v)} ${u}`});
+   btn(e,"Số mới",false,make1)};
+  make1();$("list").append(e)})}
+try{done=new Set(JSON.parse(localStorage.getItem("done")||"[]"))}catch(e){}
+const $=id=>document.getElementById(id);
+function btn(p,text,on,fn){const b=document.createElement("button");b.textContent=text;b.setAttribute("aria-pressed",on);b.onclick=fn;p.append(b);return b}
+const pick=(list,n)=>list.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);
+function make(){exam=[...pick(all.filter(x=>!x.t),2),...pick([0,1,2,3],3).map(c=>pick(all.filter(x=>x.t&&x.c===c),1)[0])]}
+function draw(){
+ $("ch").textContent=$("type").textContent="";
+ [...CH,"Luyện đề"].forEach((s,i)=>btn($("ch"),s,i===ch,()=>{ch=i;if((i===4||i===5)&&type<2)type=2;if(i===6&&!exam.length)make();draw()}));
+ if(ch<6)["Lý thuyết","Bài tập","Tính số","Công thức"].forEach((s,i)=>{if(ch<4||i>1)btn($("type"),s,i===type,()=>{type=i;draw()})});
+ else btn($("type"),"Bốc đề khác",false,()=>{make();draw()});
+ const items=ch<6?all.filter(x=>x.c===ch&&x.t===type):exam;
+ const count=()=>$("stat").textContent=(ch<6?"":"Đề tự tạo gồm 2 câu lý thuyết và 3 bài tập. ")+`Đã thuộc ${items.filter(x=>done.has(x.id)).length}/${items.length} câu ở đây, ${done.size}/${all.length} toàn đề cương.`;
+ $("list").textContent="";
+ if(ch<6&&type===3)return congthuc();
+ if(ch<6&&type===2)return tinh();
+ items.forEach(x=>{
+  const e=document.createElement("article");if(done.has(x.id))e.className="done";
+  e.innerHTML=`<small>${x.n}</small><p></p>${x.h?"<details><summary>Gợi ý</summary><div></div></details>":""}<details><summary>Xem đáp án</summary><div></div></details>`;
+  e.querySelector("p").textContent=x.q;
+  const d=e.querySelectorAll("details div");if(x.h)d[0].textContent=x.h;d[d.length-1].textContent=x.t?x.a+"\n\nGiải thích:\n"+BTG[+x.id.slice(1)]:x.a;
+  const b=btn(e,"Đã thuộc",done.has(x.id),()=>{done.has(x.id)?done.delete(x.id):done.add(x.id);b.setAttribute("aria-pressed",done.has(x.id));e.className=done.has(x.id)?"done":"";try{localStorage.setItem("done",JSON.stringify([...done]))}catch(e){}count()});
+  $("list").append(e)});
+ count()}
+draw();
+
+// đổi công thức viết bằng ký tự thành LaTeX rồi vẽ bằng MathJax
+const SUB="₀₁₂₃₄₅₆₇₈₉ₜₙₘₛₐₓ",SUBT="0123456789tnmsax",SUP="⁰¹²³⁴⁵⁶⁷⁸⁹⁻",SUPT="0123456789-";
+const SYM={α:"alpha",β:"beta",γ:"gamma",Δ:"Delta",ε:"varepsilon",η:"eta",θ:"theta",λ:"lambda",μ:"mu",π:"pi",ρ:"rho",σ:"sigma",Σ:"Sigma",τ:"tau",φ:"varphi",Φ:"Phi",ω:"omega","·":"cdot","×":"times","≈":"approx","⇒":"Rightarrow","→":"to","⟂":"perp","∫":"int","∮":"oint","∞":"infty","±":"pm"};
+function close(s,i){const o=s[i],c=o==="("?")":"}";let d=0;for(let j=i;j<s.length;j++){if(s[j]===o)d++;else if(s[j]===c&&!--d)return j}return -1}
+const bare=x=>x[0]==="("&&close(x,0)===x.length-1?x.slice(1,-1):x;
+function parse(s){
+ let out="",cur="",num=null;
+ const flush=()=>{if(num!==null){cur=`\\frac{${bare(num)}}{${bare(cur)}}`;num=null}out+=cur;cur=""};
+ for(let i=0;i<s.length;i++){
+  const c=s[i],j=c==="("||c==="{"?close(s,i):-1;
+  if(j>0){const inner=s.slice(i+1,j);
+   if(c==="{")cur+="{"+inner+"}";
+   else if(cur.endsWith("^"))cur+="{"+parse(inner)+"}";
+   else cur+="("+parse(inner)+")";
+   i=j}
+  else if(c==="√"){
+   if(s[i+1]==="("){const k=close(s,i+1);if(k>0){cur+=`\\sqrt{${parse(s.slice(i+2,k))}}`;i=k;continue}}
+   const m=s.slice(i+1).match(/^(\d+|.)/);if(m){cur+=`\\sqrt{${m[0]}}`;i+=m[0].length}}
+  else if(c==="/"&&cur){if(num!==null)cur=`\\frac{${bare(num)}}{${bare(cur)}}`;num=cur;cur=""}
+  else if(" +−=<>≈⇒±;:".includes(c)||(c===","&&!/\d/.test(s[i+1]))){flush();out+=c}
+  else cur+=c}
+ flush();return out}
+function toTex(s){
+ s=s.replace(/(.)\u20d7/g,"\\vec{$1}").replace(/(.)\u0304/g,"\\bar{$1}")
+  .replace(/_([A-Za-zđ]+)/g,"_{\\text{$1}}").replace(/Wđ/g,"W_{\\text{đ}}")
+  .replace(/[₀-₉ₜₙₘₛₐₓ]+/g,m=>"_{"+[...m].map(c=>SUBT[SUB.indexOf(c)]).join("")+"}")
+  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>"^{"+[...m].map(c=>SUPT[SUP.indexOf(c)]).join("")+"}")
+  .replace(/\^(\d+,\d+)/g,"^{$1}");
+ return parse(s).replace(/arcsin|arctan|sin|cos|tan|ln|log/g,"\\$& ").replace(/const/g,"\\text{const}")
+  .replace(/[^\x00-\x7f]/g,c=>SYM[c]?`\\${SYM[c]} `:c==="−"?"-":c==="°"?"^{\\circ}":c==="½"?"\\frac12 ":c)
+  .replace(/%/g,"\\%").replace(/(\d),(\d)/g,"$1{,}$2")}
+const VN=/[\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u01B0\u1EA0-\u1EF9]/,STRONG=/[=²³⁴⁵⁶⁷⁸⁹⁰¹⁻√₀-₉ₜₙₘₛₐ\u20d7\u0304·×∫∮ΣΔΦπμεσλωβφθατρηγ⇒≈⟂½_^]|[A-Za-z]\//;
+const STOP=/^(cho|khi|hai|do|ra|xe|sau|theo|thay|cung|chia|tia|quay|khe|kim|lan|tam|van|hay|nhau|con|tay|sao|chi)$/i;
+const mathy=t=>!VN.test(t.replace(/Wđ|_đ/g,""))&&!(/^[A-Za-z]{4,}$/.test(t)&&t!=="const")&&!STOP.test(t);
+function convert(node){
+ const frag=document.createDocumentFragment();let run=[],gap="";
+ const text=t=>t&&frag.append(t);
+ const end=()=>{let m=run.join("");run=[];if(!m)return;
+  let a="",b="";const extra=()=>m.split("(").length-m.split(")").length;
+  while(m[0]==="("&&extra()>0){a+="(";m=m.slice(1)}
+  while(m.endsWith(")")&&extra()<0){b+=")";m=m.slice(0,-1)}
+  text(a);if(STRONG.test(m))try{frag.append(MathJax.tex2svg(toTex(m),{display:false}))}catch(e){text(m)}else text(m);text(b)};
+ for(const t of node.data.split(/(\s+)/)){
+  if(/^\s*$/.test(t)){if(t.includes("\n")){end();text(gap+t);gap=""}else gap+=t;continue}
+  const [,w,p]=t.match(/^(.*?)([.,;:?!]*)$/);
+  if(w&&mathy(w)){if(run.length)run.push(gap);else text(gap);run.push(w)}else{end();text(gap+w)}
+  gap="";if(p){end();text(p)}}
+ end();text(gap);node.replaceWith(frag)}
+if(window.MathJax&&MathJax.startup)MathJax.startup.promise.then(()=>{
+ document.head.append(MathJax.svgStylesheet());
+ const list=$("list"),opt={childList:true,subtree:true};
+ const run=()=>{obs.disconnect();const w=document.createTreeWalker(list,NodeFilter.SHOW_TEXT),a=[];
+  while(w.nextNode())if(!w.currentNode.parentElement.closest("mjx-container,button,summary,small"))a.push(w.currentNode);
+  a.forEach(convert);obs.observe(list,opt)};
+ const obs=new MutationObserver(run);run()});
+</script></body></html>
